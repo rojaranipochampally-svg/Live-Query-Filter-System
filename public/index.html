@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Search and filter a learning resource catalog." />
+  <title>Live Query Filter System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="LearnGrid home">
+      <span class="brand-mark">L</span>
+      <span>LearnGrid</span>
+    </a>
+    <span class="top-note">Learning resource explorer</span>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">DISCOVER • LEARN • GROW</p>
+      <h1>Find your next <span>learning path.</span></h1>
+      <p class="hero-copy">Search the catalog, narrow it down by category, and explore resources that match your goals.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Search and filters">
+      <label class="search-label" for="searchInput">Search resources</label>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Try Development, Security, Beginner..." autocomplete="off" />
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="filter-heading">
+        <div>
+          <h2>Categories</h2>
+          <p>Choose one or more categories</p>
+        </div>
+        <button id="clearFilters" class="text-btn" type="button">Clear filters</button>
+      </div>
+      <div id="categoryFilters" class="category-filters" aria-live="polite">
+        <span class="muted">Loading categories…</span>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="results-heading">
+        <div>
+          <h2>Explore resources</h2>
+          <p id="resultSummary" class="result-summary">Loading catalog…</p>
+        </div>
+        <label class="limit-control" for="limitSelect">
+          Show
+          <select id="limitSelect">
+            <option value="6">6</option>
+            <option value="9" selected>9</option>
+            <option value="12">12</option>
+          </select>
+          per page
+        </label>
+      </div>
+
+      <div id="loadingState" class="status-card" role="status" hidden>
+        <span class="spinner"></span>
+        <span>Finding matching resources…</span>
+      </div>
+      <div id="errorState" class="status-card error" role="alert" hidden></div>
+      <div id="resultsGrid" class="results-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon">⌕</div>
+        <h3>No matching resources</h3>
+        <p>Try another search term or remove a category filter.</p>
+        <button id="resetEmpty" class="primary-btn" type="button">Reset search</button>
+      </div>
+
+      <nav class="pagination" aria-label="Results pages">
+        <button id="previousPage" class="page-btn" type="button" disabled>← Previous</button>
+        <span id="pageInfo" class="page-info">Page 1 of 1</span>
+        <button id="nextPage" class="page-btn" type="button" disabled>Next →</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer>LearnGrid <span>•</span> Live Query Filter System</footer>
+  <script src="app.js"></script>
+</body>
+</html>
